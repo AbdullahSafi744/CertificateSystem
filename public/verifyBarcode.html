@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body { 
+        background-color: #d4af37; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        min-height: 100vh; 
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+  
+    .verify-card { 
+        background: #d4af37; 
+        padding: 80px 60px; 
+        border-radius: 20px; 
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08); 
+        width: 80%; 
+        max-width: 900px;
+        min-height: 500px; 
+        text-align: center; 
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .verify-card h3 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #2c3e50;
+        margin-bottom: 40px;
+    }
+
+    .input-group {
+        max-width: 700px;
+        margin: 0 auto 30px auto;
+    }
+    .form-control {
+        padding: 20px;
+        font-size: 1.3rem;
+        height: auto !important;
+    }
+    .btn-dark {
+        padding: 20px 40px;
+        font-size: 1.3rem;
+        font-weight: bold;
+    }
+
+    .result-box { 
+        margin-top: 40px; 
+        padding: 40px; 
+        border-radius: 15px; 
+        display: none; 
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .result-box h5 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+    .result-box p {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+</style>
+
+<body>
+
+    <div class="verify-card">
+        <h3>Verify Certificate Authenticity</h3>
+        
+        <div class="input-group">
+            <input type="text" id="barcodeInput" class="form-control" placeholder="Enter Certificate BarCode">
+            <button class="btn btn-dark" onclick="checkCertificate()">Search</button>
+        </div>
+
+        <div id="resultBox" class="result-box">
+        </div>
+    </div>
+
+
+
+    <script>
+        function checkCertificate() {
+            var barcode = document.getElementById('barcodeInput').value;
+
+            if (barcode === "") {
+                alert("Please enter the Certificate ID first.");
+                return;
+            }
+
+            fetch('http://127.0.0.1:8000/api/verify/' + barcode)
+            .then(function(response) {
+                console.log("HTTP Status:", response.status); 
+                if (!response.ok) {
+                    throw new Error("Fake Certificate!");
+                }
+                return response.json();
+            })
+            .then(function(data) {
+            
+                
+                var box = document.getElementById('resultBox');
+                box.style.display = 'block';
+                box.style.backgroundColor = '#d4edda'; 
+                box.style.color = '#155724';
+
+                box.innerHTML = `
+                    <h5 class="fw-bold text-success">✓ Valid Certificate!</h5>
+                    <p class="mb-1"><strong>Student Name:</strong> ${data.data.student_name}</p>
+                    <p class="mb-1"><strong>Course:</strong> ${data.data.course_name}</p>
+                    <p class="mb-1"><strong>Title:</strong> ${data.data.certificate_title}</p>
+                    <p class="mb-0"><strong>Organization:</strong> ${data.data.organization_name}</p>
+                `;
+            })
+            .catch(function(error) {
+                var box = document.getElementById('resultBox');
+                box.style.display = 'block';
+                box.style.backgroundColor = '#f8d7da';
+                box.style.color = '#721c24';
+
+                box.innerHTML = '<h5 class="fw-bold">✗ Invalid Certificate</h5><p class="mb-0">This Barcode does not exist in our system.</p>';
+            });
+        }
+    </script>
+
+</body>
+</html>

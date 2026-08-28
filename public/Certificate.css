@@ -1,0 +1,313 @@
+ html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #d4af37;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page-title {
+            color: #17324d;
+            font-weight: 700;
+        }
+
+        .main-layout {
+            width: 100%;
+            height: calc(100vh - 90px);
+            display: flex;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(23, 50, 77, 0.12);
+        }
+
+        .left-side {
+            width: 50%;
+            height: 100%;
+            background-color: #d4af37;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .right-side {
+            width: 50%;
+            height: 100%;
+            background-color: #d4af37;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background-color: #ffffff6d;
+            font-weight: bold;
+            padding: 14px 20px;
+            font-size: 2.05rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .left-content {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .form-section {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .student-section {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-body {
+            flex: 1;
+            min-height: 0;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-control {
+            padding: 11px 14px;
+            border: 1px solid #000000;
+            border-radius: 7px;
+            flex-shrink: 0;
+        }
+
+        .form-control:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 0.2rem rgba(57, 120, 185, 0.15);
+        }
+
+        .list-box {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            background-color: #f3f7fb;
+            border: 1px solid #d5e0eb;
+            border-radius: 7px;
+            padding: 10px;
+        }
+
+        .list-item {
+            padding: 12px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            background-color: #ffffff;
+            border: 1px solid #d5e0eb;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .list-item:hover {
+            background-color: #e7f0f8;
+            border-color: #9dbbd6;
+        }
+
+        .list-item.active {
+            background-color: #d4af37;
+            color: #ffffff;
+            border-color: #d4af37;
+        }
+
+        .generate-area {
+            flex-shrink: 0;
+        }
+
+        .generate-btn {
+            background-color: #000000;
+            border-color:  #d4af37;
+            border-radius: 7px;
+            color: #ffffff;
+        }
+
+        .generate-btn:hover {
+            background-color: #000000;
+            border-color: #000000;
+            color: #ffffff;
+        }
+
+        .select-all-btn {
+            background-color: #e5b93f;
+            border-color: #e5b93f;
+            color: black;
+        }
+
+        .select-all-btn:hover {
+            background-color: #d3a82f;
+            border-color: #d3a82f;
+            color: black;
+            font-weight: bold;
+        }
+
+        .preview-header {
+            background-color:#ffffff6d;
+            font-weight: bold;
+            padding: 14px 20px;
+            font-size: 2.05rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            margin-top: 20px;
+        }
+
+        .preview-area {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            overflow: auto;
+        }
+
+        .certificate-preview {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 700px;
+            padding: 60px;
+            
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(23, 50, 77, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .cert-logo {
+            max-width: 120px;
+            max-height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .cert-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #4d1717;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cert-org {
+            font-size: 18px;
+            color: #607589;
+            margin-top: 5px;
+        }
+
+        .cert-name {
+            font-size: 42px;
+            color: #000000;
+            margin: 30px 0;
+            font-family: Georgia, serif;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 5px;
+        }
+
+        .cert-desc {
+            font-size: 16px;
+            color: #405466;
+            max-width: 80%;
+            line-height: 1.8;
+            margin: 0 auto;
+        }
+
+        .cert-date {
+            margin-top: 40px;
+            font-weight: 600;
+            color: #607589;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 991px) {
+            html,
+            body {
+                height: auto;
+            }
+
+            .page-wrapper {
+                padding: 15px;
+            }
+
+            .main-layout {
+                height: auto;
+                min-height: 100vh;
+                flex-direction: column;
+            }
+
+            .left-side,
+            .right-side {
+                width: 100%;
+                height: auto;
+            }
+
+            .left-side {
+                min-height: 700px;
+            }
+
+            .right-side {
+                min-height: 700px;
+            }
+
+            .certificate-preview {
+                min-height: 550px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-wrapper {
+                padding: 10px;
+            }
+
+            .main-layout {
+                border-radius: 6px;
+            }
+
+            .left-content {
+                padding: 12px;
+                gap: 12px;
+            }
+
+            .certificate-preview {
+                min-height: 450px;
+                padding: 25px;
+            }
+
+            .preview-area {
+                padding: 15px;
+            }
+
+            .cert-title {
+                font-size: 26px;
+            }
+
+            .cert-name {
+                font-size: 32px;
+            }
+
+            .cert-desc {
+                max-width: 100%;
+            }
+        }

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Certificates</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+
+   <link rel="stylesheet" href="Certificate.css">
+   <style>
+    #toast-container > .toast-success {
+        background-color: #ffb700 !important; 
+        color: #000000 !important;        
+        font-family: 'Segoe UI', sans-serif !important;
+        font-size: 16px !important;
+        border-radius: 10px !important;      
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+    }
+
+    #toast-container > .toast-success .toast-title {
+        font-weight: bold !important;
+        font-size: 18px !important;
+        margin-bottom: 5px !important;
+    }
+
+    #toast-container > .toast-error {
+        background-color: #e74c3c !important; /* Dark Red */
+        color: #ffffff !important;
+        font-family: 'Segoe UI', sans-serif !important;
+        font-size: 16px !important;
+        border-radius: 10px !important;
+    }
+
+    #toast-container > .toast-success .toast-progress,
+    #toast-container > .toast-error .toast-progress {
+        background-color: #ffffff !important; /* Makes the loading bar white */
+        opacity: 0.5;
+    }
+</style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <h2 class="page-title mb-3">
+            Generate Certificates
+        </h2>
+
+        <div class="main-layout">
+
+            <div class="left-side">
+
+                <div class="left-content">
+
+                    <div class="form-section">
+
+                        <div class="section-header">
+                            1. Choose Template
+                        </div>
+
+                        <div class="section-body">
+
+                            <input
+                                type="text"
+                                id="templateSearch"
+                                class="form-control mb-3"
+                                placeholder="Search template name..."
+                                onkeyup="searchTemplates()"
+                            >
+                            <button class="btn btn-dark w-100 mb-3 fw-bold" data-bs-toggle="modal" data-bs-target="#templateModal">
+                                + Add New Template
+                            </button>
+                            <div
+                                class="list-box"
+                                id="templateList">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="student-section">
+
+                        <div class="section-header d-flex justify-content-between align-items-center">
+
+                            <span>
+                                2. Choose Students
+                            </span>
+
+                            <button
+                                id="selectAllBtn"
+                                onclick="toggleAll(this)"
+                                class="btn select-all-btn btn-sm fw-bold">
+                                Select All
+                            </button>
+
+                        </div>
+                        <button class="btn btn-dark w-100  mt-3 fw-bold" data-bs-toggle="modal"  data-bs-target="#studentModal">
+                            + Add New Student
+                        </button>
+
+
+                        <div class="section-body">
+
+                            <input
+                                type="text"
+                                id="studentSearch"
+                                class="form-control mb-3"
+                                placeholder="Search student name..."
+                                onkeyup="searchStudents()"
+                            >
+
+                            <div
+                                class="list-box"
+                                id="studentList">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="generate-area">
+
+                        <button
+                            class="btn generate-btn w-100 py-3 fw-bold fs-5"
+                            onclick="generateCertificates()">
+                            Generate
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="right-side">
+
+                <div class="preview-header">
+                    Live Certificate Preview
+                </div>
+
+                <div class="preview-area">
+
+                    <div
+                        class="certificate-preview"
+                        id="Preview">
+
+                        <p class="text-muted mb-0">
+                            Select a template to see preview...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- student  POPUP open  -->
+<div class="modal fade" id="studentModal" tabindex="-1" aria-labelledby="studentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title fw-bold" id="studentModalLabel">Register New Student</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="studentError" class="alert alert-danger d-none"></div>
+
+                <form id="studentForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Student Name:</label>
+                        <input type="text" class="form-control" id="studentName" placeholder="Student Name " required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Gender:</label>
+                        <select class="form-select" id="studentGender"  required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Student Email: </label>
+                        <input type="email" class="form-control" placeholder="Student Email" id="studentEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Course Name:</label>
+                        <input type="text" class="form-control" placeholder="Enter your CourceName " id="studentCourse" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger fw-bold" onclick="saveStudent()">Save Student</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+ <!-- for the template model 000 -->
+<div class="modal fade" id="templateModal" tabindex="-1" aria-labelledby="templateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg"> 
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title fw-bold" id="templateModalLabel">Create New Template</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="templateError" class="alert alert-danger d-none"></div>
+
+                <form id="templateForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Template Name</label>
+                        <input type="text" class="form-control" id="templateName" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Certificate Title</label>
+                            <input type="text" class="form-control" id="templateTitle" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Organization Name</label>
+                            <input type="text" class="form-control" id="templateOrg" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Date</label>
+                            <input type="date" class="form-control" id="templateDate" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Target Gender</label>
+                            <select class="form-select" id="templateGender" required>
+                                <option value="both">Both (Mr. / Madam)</option>
+                                <option value="male">Male Only (Mr.)</option>
+                                <option value="female">Female Only (Madam)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea class="form-control" id="templateDesc" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Upload Logo</label>
+                        <input type="file" class="form-control" id="templateLogo" accept="image/*">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger fw-bold" onclick="saveTemplate()">Save Template</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 1. Add jQuery First (Toastr needs this to work) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- 2. Add Toastr JS Second -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./certificate.js"></script>
+    
+</body>
+</html>
